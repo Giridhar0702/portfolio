@@ -65,7 +65,7 @@ export interface Experience {
 
 export const PERSONAL_INFO = {
   name: "Giridhar S K",
-  avatar: "/profile.jpeg",
+  avatar: "/profile-photo.jpg",
   title: "Computer Science Engineering Student | Java Developer | Generative AI Engineer",
   tagline: "Building AI-powered applications with LLMs, RAG, and Java.",
   email: "giridharsaravanakumar07@gmail.com",
