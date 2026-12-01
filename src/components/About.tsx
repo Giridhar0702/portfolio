@@ -29,9 +29,9 @@ const certsCount = CERTIFICATIONS.length;
 const projectsCount = PROJECTS.length;
 
 const counterStats = [
-  { label: 'CGPA Score', value: '7.75', subtext: 'Bannari Amman Inst. of Tech' },
+  { label: 'CGPA Score', value: '7.72', subtext: 'Bannari Amman Inst. of Tech' },
   { label: 'Featured Projects', value: `${projectsCount}+`, subtext: 'AI Systems, RAG & Java Applications' },
-  { label: 'AI & CS Skills', value: `${totalSkillsCount}+`, subtext: 'Java, Python, FAISS, LLMs' },
+  { label: 'AI & CS Skills', value: `${totalSkillsCount}+`, subtext: 'Java, Python, React, LLMs' },
   { label: 'Certifications', value: `${certsCount}`, subtext: 'Oracle, HackerRank & Navigate Labs' },
 ];
 

@@ -18,10 +18,10 @@ import {
   Bot, 
   Play
 } from 'lucide-react';
-import { PERSONAL_INFO } from '@/data/portfolioData';
+import { PERSONAL_INFO, downloadResume } from '@/data/portfolioData';
 
 interface HeroProps {
-  openResumeModal: () => void;
+  openResumeModal?: () => void;
 }
 
 const typingRoles = [
@@ -32,7 +32,7 @@ const typingRoles = [
   "LLM & Semantic Search Architect"
 ];
 
-export const Hero: React.FC<HeroProps> = ({ openResumeModal }) => {
+export const Hero: React.FC<HeroProps> = () => {
   const [roleIndex, setRoleIndex] = useState(0);
   const [displayedText, setDisplayedText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
@@ -153,7 +153,7 @@ export const Hero: React.FC<HeroProps> = ({ openResumeModal }) => {
 
               {/* Download Resume */}
               <button
-                onClick={openResumeModal}
+                onClick={downloadResume}
                 className="px-6 py-3.5 rounded-xl glass-panel text-slate-800 dark:text-slate-200 hover:text-blue-600 dark:hover:text-white hover:border-blue-400/50 font-semibold text-sm transition-all duration-300 flex items-center justify-center gap-2 group shadow-sm"
               >
                 <FileText className="w-4 h-4 text-blue-600 dark:text-cyan-400 group-hover:scale-110 transition-transform" />

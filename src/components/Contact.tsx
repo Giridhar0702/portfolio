@@ -17,13 +17,13 @@ import {
   Sparkles,
   MessageSquare
 } from 'lucide-react';
-import { PERSONAL_INFO } from '@/data/portfolioData';
+import { PERSONAL_INFO, downloadResume } from '@/data/portfolioData';
 
 interface ContactProps {
-  openResumeModal: () => void;
+  openResumeModal?: () => void;
 }
 
-export const Contact: React.FC<ContactProps> = ({ openResumeModal }) => {
+export const Contact: React.FC<ContactProps> = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -255,10 +255,10 @@ export const Contact: React.FC<ContactProps> = ({ openResumeModal }) => {
             <div className="p-5 rounded-2xl bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-950/60 dark:to-purple-950/60 border border-blue-200 dark:border-blue-800/40 flex items-center justify-between shadow-sm">
               <div>
                 <h4 className="text-sm font-bold text-slate-900 dark:text-white">Need a PDF Resume?</h4>
-                <p className="text-xs text-slate-600 dark:text-slate-400 font-mono">View or print Giridhar's complete CV</p>
+                <p className="text-xs text-slate-600 dark:text-slate-400 font-mono">Download Giridhar's latest PDF resume</p>
               </div>
               <button
-                onClick={openResumeModal}
+                onClick={downloadResume}
                 className="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-600 dark:to-purple-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold text-xs transition-all shadow-md flex items-center gap-1.5"
               >
                 <FileText className="w-3.5 h-3.5" /> Download

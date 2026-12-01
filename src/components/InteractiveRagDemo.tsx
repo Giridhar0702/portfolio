@@ -47,7 +47,7 @@ export const InteractiveRagDemo: React.FC = () => {
       } else if (selectedQuery.includes('Voice PDF')) {
         resultText = "The Voice PDF Assistant integrates Speech-to-Text, Text-to-Speech, FAISS vector indexing, and asynchronous Python processing. It allows users to query complex PDF documents through natural spoken language.";
       } else {
-        resultText = "Yes! Giridhar S K is currently pursuing B.E Computer Science and Engineering at Bannari Amman Institute of Technology (2023-2027) with a CGPA of 7.75. He is actively seeking Java Developer, AI Engineer, and Backend Software Engineering positions.";
+        resultText = "Yes! Giridhar S K is currently pursuing B.E Computer Science and Engineering at Bannari Amman Institute of Technology (2023-2027) with a CGPA of 7.72 (up to 6th semester) and is working as an AI Solution Engineer Intern at Navigate Labs. He is actively seeking Java Developer, AI Engineer, and Backend Software Engineering positions.";
       }
       setResponse(resultText);
       setIsProcessing(false);

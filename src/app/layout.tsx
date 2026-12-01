@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Giridhar S K | Java Developer & Generative AI Engineer',
     description: 'Building AI-powered applications with LLMs, RAG, and Java.',
-    url: 'https://giridhar-portfolio.vercel.app',
+    url: 'https://giridhar-sk.vercel.app',
     siteName: 'Giridhar S K Portfolio',
     locale: 'en_US',
     type: 'website',

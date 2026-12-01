@@ -16,13 +16,17 @@ import {
   Menu, 
   X, 
   FileText,
-  Sparkles
+  Sparkles,
+  Briefcase,
+  Download
 } from 'lucide-react';
+
+import { downloadResume } from '@/data/portfolioData';
 
 interface NavbarProps {
   darkMode: boolean;
   setDarkMode: (val: boolean) => void;
-  openResumeModal: () => void;
+  openResumeModal?: () => void;
 }
 
 const navItems = [
@@ -30,13 +34,14 @@ const navItems = [
   { name: 'About', href: '#about', icon: User },
   { name: 'Skills', href: '#skills', icon: Cpu },
   { name: 'Projects', href: '#projects', icon: FolderGit2 },
+  { name: 'Experience', href: '#experience', icon: Briefcase },
   { name: 'Education', href: '#education', icon: GraduationCap },
   { name: 'Certifications', href: '#certifications', icon: Award },
   { name: 'Blog', href: '#blog', icon: BookOpen },
   { name: 'Contact', href: '#contact', icon: Mail },
 ];
 
-export const Navbar: React.FC<NavbarProps> = ({ darkMode, setDarkMode, openResumeModal }) => {
+export const Navbar: React.FC<NavbarProps> = ({ darkMode, setDarkMode }) => {
   const [activeSection, setActiveSection] = useState('home');
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -133,7 +138,7 @@ export const Navbar: React.FC<NavbarProps> = ({ darkMode, setDarkMode, openResum
 
           {/* Download / View Resume Button */}
           <button
-            onClick={openResumeModal}
+            onClick={downloadResume}
             className="px-4 py-2 text-xs font-semibold rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-600 dark:to-purple-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-md shadow-blue-500/15 transition-all duration-300 flex items-center gap-2 border border-blue-500/20"
           >
             <FileText className="w-3.5 h-3.5" />
@@ -190,11 +195,11 @@ export const Navbar: React.FC<NavbarProps> = ({ darkMode, setDarkMode, openResum
             <button
               onClick={() => {
                 setMobileMenuOpen(false);
-                openResumeModal();
+                downloadResume();
               }}
               className="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-md"
             >
-              <FileText className="w-4 h-4" /> Download / View Resume
+              <Download className="w-4 h-4" /> Download Resume
             </button>
           </motion.div>
         )}

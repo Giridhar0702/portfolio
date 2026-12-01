@@ -78,6 +78,9 @@ export const Education: React.FC = () => {
                 <span className="text-3xl font-black bg-gradient-to-r from-blue-700 via-indigo-600 to-teal-600 dark:from-blue-400 dark:via-purple-400 dark:to-cyan-400 bg-clip-text text-transparent">
                   {PERSONAL_INFO.cgpa}
                 </span>
+                <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400 block mt-1">
+                  {PERSONAL_INFO.cgpaNote}
+                </span>
               </div>
             </div>
 

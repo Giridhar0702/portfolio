@@ -7,6 +7,7 @@ import { About } from '@/components/About';
 import { Skills } from '@/components/Skills';
 import { Projects } from '@/components/Projects';
 import { InteractiveRagDemo } from '@/components/InteractiveRagDemo';
+import { Experience } from '@/components/Experience';
 import { Education } from '@/components/Education';
 import { Certifications } from '@/components/Certifications';
 import { Blog } from '@/components/Blog';
@@ -15,11 +16,9 @@ import { Footer } from '@/components/Footer';
 import { ParticlesBackground } from '@/components/ParticlesBackground';
 import { CustomCursor } from '@/components/CustomCursor';
 import { ScrollProgress } from '@/components/ScrollProgress';
-import { ResumeModal } from '@/components/ResumeModal';
 
 export default function Home() {
   const [darkMode, setDarkMode] = useState(false);
-  const [isResumeOpen, setIsResumeOpen] = useState(false);
 
   useEffect(() => {
     if (darkMode) {
@@ -43,29 +42,20 @@ export default function Home() {
       <CustomCursor />
 
       {/* Glassmorphic Navbar */}
-      <Navbar
-        darkMode={darkMode}
-        setDarkMode={setDarkMode}
-        openResumeModal={() => setIsResumeOpen(true)}
-      />
+      <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
 
       {/* Page Sections */}
-      <Hero openResumeModal={() => setIsResumeOpen(true)} />
+      <Hero />
       <About />
       <Skills />
       <Projects />
       <InteractiveRagDemo />
+      <Experience />
       <Education />
       <Certifications />
       <Blog />
-      <Contact openResumeModal={() => setIsResumeOpen(true)} />
+      <Contact />
       <Footer />
-
-      {/* Global Interactive Resume Modal */}
-      <ResumeModal
-        isOpen={isResumeOpen}
-        onClose={() => setIsResumeOpen(false)}
-      />
     </main>
   );
 }

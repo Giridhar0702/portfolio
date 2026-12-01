@@ -49,6 +49,18 @@ export interface Certification {
   verifyUrl?: string;
   skillsVerified: string[];
   icon: string;
+
+}
+
+export interface Experience {
+  id: string;
+  role: string;
+  company: string;
+  period: string;
+  location?: string;
+  description: string[];
+  technologies: string[];
+
 }
 
 export const PERSONAL_INFO = {
@@ -63,11 +75,13 @@ export const PERSONAL_INFO = {
   github: "https://github.com/Giridhar0702",
   linkedin: "https://linkedin.com/in/giridhar-s-k-",
   leetcode: "https://leetcode.com/u/giridharsaravanakumar07/",
+  website: "https://giridhar-sk.vercel.app",
   location: "Tamil Nadu, India",
   college: "Bannari Amman Institute of Technology",
   degree: "B.E Computer Science and Engineering",
   graduationYear: "2023 - 2027",
-  cgpa: "7.75 / 10.0",
+  cgpa: "7.72 / 10.0",
+  cgpaNote: "Up to 6th semester",
   bio: `I am a Computer Science and Engineering undergraduate with strong knowledge of Java, Object-Oriented Programming, and backend development. I enjoy building AI-powered applications using Large Language Models, Retrieval-Augmented Generation (RAG), semantic search, and modern AI frameworks.\n\nI continuously explore emerging AI technologies and enjoy solving real-world problems through scalable software solutions. My goal is to become an AI Software Engineer building intelligent applications that create real impact.`,
   highlights: [
     { title: "Java Developer", desc: "Core Java, OOPs, JDBC, Data Structures & Algorithms", icon: "Coffee" },
@@ -82,7 +96,7 @@ export const PROJECTS: Project[] = [
   {
     id: "multimodal-rag-system",
     title: "Multimodal Retrieval-Augmented Generation (RAG) System",
-    subtitle: "Enterprise Semantic Retrieval & AI Reasoning Pipeline",
+    subtitle: "Multimodal Jewellery Recommendation & Semantic RAG Pipeline",
     description: "Built a multimodal Retrieval-Augmented Generation system combining semantic retrieval with Large Language Models. Developed efficient embedding pipelines for similarity search and created a modular architecture for scalable retrieval and response generation.",
     fullDescription: "This state-of-the-art Multimodal RAG System bridges raw unstructured data (text, tabular, and document images) with LLMs. Utilizing advanced chunking techniques and vector similarity search via FAISS, it achieves high precision retrieval with minimal latency. Built with modular Python micro-services designed for clean integration into enterprise workflows.",
     category: "AI & GenAI",
@@ -94,7 +108,7 @@ export const PROJECTS: Project[] = [
       "Strict context grounding to prevent hallucinations in generated responses",
       "Sub-second query response times with optimized FAISS indexing"
     ],
-    githubUrl: "https://github.com/Giridhar0702/Multimodal-RAG-System",
+    githubUrl: "https://github.com/Giridhar0702/Jewellery-Recommandation",
     liveUrl: "#rag-demo",
     stars: 18,
     featured: true,
@@ -125,7 +139,7 @@ export const PROJECTS: Project[] = [
       "Semantic retrieval with cosine similarity filtering for pinpoint precision",
       "Natural audio response synthesis tuned for clear voice readout"
     ],
-    githubUrl: "https://github.com/Giridhar0702/Voice-PDF-Assistant-RAG",
+    githubUrl: "https://github.com/Giridhar0702/rag-voice-pdf-assistant",
     liveUrl: "#voice-demo",
     stars: 24,
     featured: true,
@@ -140,18 +154,18 @@ export const PROJECTS: Project[] = [
     id: "pathfinder-learning-recommender",
     title: "PathFinder – AI-Powered Personalized Learning Path Recommender",
     subtitle: "DAG Skill Dependency Engine & Adaptive Career Roadmap Platform",
-    description: "Developed an AI-powered platform that helps learners identify career paths, analyze skill gaps, and generate personalized learning roadmaps based on their career goals and current skill levels.",
-    fullDescription: "PathFinder is an AI-powered personalized learning platform designed to help learners identify target career paths, analyze skill gaps, and generate tailored learning roadmaps aligned with their career goals and current skill levels. It implements a Directed Acyclic Graph (DAG) skill dependency engine to organize prerequisite-aware learning sequences, paired with adaptive assessments, progress tracking, career readiness scoring, and an integrated AI assistant for dynamically personalized recommendations.",
+    description: "Developed an AI-powered platform that generates personalized learning roadmaps based on career goals, existing skills, experience, and interests.",
+    fullDescription: "PathFinder is an AI-powered personalized learning platform that helps learners identify career paths, analyze skill gaps, and generate personalized learning roadmaps based on career goals, existing skills, experience, and interests. It integrates LLM-based NLP processing to extract structured learner profiles, a Directed Acyclic Graph (DAG) skill dependency engine for prerequisite-aware learning sequences, adaptive assessments, progress tracking, career readiness scoring, and a conversational AI Mentor for personalized learning guidance.",
     category: "AI & GenAI",
-    technologies: ["AI / LLM", "DAG", "Skill Gap Analysis", "Adaptive Assessments", "AI Assistant", "Career Readiness Scoring", "Progress Tracking"],
+    technologies: ["AI / LLM", "NLP", "DAG", "Skill Gap Analysis", "Adaptive Assessments", "Conversational AI Mentor", "Progress Tracking"],
     features: [
-      "Career path identification and skill gap analysis tailored to learner goals and current skill levels",
-      "Skill dependency engine using Directed Acyclic Graphs (DAGs) to sequence prerequisite-driven roadmaps",
-      "Adaptive assessments integrated with dynamic difficulty and mastery evaluation",
-      "Real-time progress tracking and quantitative career readiness scoring",
-      "AI assistant for dynamically personalizing learning recommendations"
+      "LLM-based NLP processing to extract structured learner profiles from career goals, skills, experience, and interests",
+      "Skill dependency engine using Directed Acyclic Graphs (DAGs) for prerequisite-aware learning sequences",
+      "Adaptive assessments and career readiness scoring to evaluate mastery and skill gaps",
+      "Real-time progress tracking across personalized multi-stage learning roadmaps",
+      "Conversational AI Mentor for dynamically personalized learning recommendations and guidance"
     ],
-    githubUrl: "https://github.com/Giridhar0702/PathFinder",
+    githubUrl: "https://github.com/mithunbs05/Personalized-Career-PathFinder",
     stars: 16,
     featured: true
   },
@@ -229,7 +243,8 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     skills: [
       { name: "HTML5", level: 90, description: "Semantic tags, Accessibility (WCAG), SEO structure", tag: "Frontend" },
       { name: "CSS3", level: 88, description: "Flexbox, Grid, Glassmorphism, Responsive layout", tag: "Frontend" },
-      { name: "JavaScript", level: 82, description: "ES6+, Async/Await, DOM Manipulation, Promises", tag: "Frontend" }
+      { name: "JavaScript", level: 82, description: "ES6+, Async/Await, DOM Manipulation, Promises", tag: "Frontend" },
+      { name: "React", level: 85, description: "Component Architecture, Hooks, State Management, Next.js", tag: "Frontend" }
     ]
   },
   {
@@ -240,8 +255,25 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       { name: "GitHub", level: 92, description: "Repositories, Pull Requests, GitHub Actions, Pages", tag: "Tools" },
       { name: "Vercel", level: 85, description: "Next.js Deployment, CI/CD preview builds, Domain config", tag: "Tools" },
       { name: "Figma", level: 80, description: "UI Mockups, Wireframing, Component Prototyping", tag: "Tools" },
+      { name: "Jira", level: 82, description: "Agile Issue Tracking, Sprint Planning, Workflow Management", tag: "Tools" },
+      { name: "Greptile", level: 80, description: "AI Code Review, Codebase Indexing & PR Analysis", tag: "AI Tools" },
+      { name: "Playwright", level: 80, description: "End-to-End Browser Automation & Application Testing", tag: "Testing" },
       { name: "Responsive Design", level: 90, description: "Mobile-First Design, Media Queries, Fluid Layouts", tag: "Design" }
     ]
+  }
+];
+
+export const EXPERIENCES: Experience[] = [
+  {
+    id: "navigate-labs-intern",
+    role: "AI Solution Engineer Intern",
+    company: "Navigate Labs",
+    period: "Aug 2026 – Present",
+    description: [
+      "Contributing to the development of AI-powered applications using LLMs, prompt engineering, and Retrieval-Augmented Generation (RAG).",
+      "Developing and integrating AI workflows while collaborating on application testing, debugging, and optimization."
+    ],
+    technologies: ["LLMs", "Prompt Engineering", "RAG", "AI Workflows", "Testing & Debugging", "Optimization"]
   }
 ];
 
@@ -253,6 +285,14 @@ export const CERTIFICATIONS: Certification[] = [
     date: "2026",
     verifyUrl: "https://catalog-education.oracle.com/ords/certview/sharebadge?id=F1BA2AD7037ECBDD7CC21ACE9A121B3964477C8A8919F8A2EBD0D8D987FC987C",
     skillsVerified: ["Java SE 17", "Object-Oriented Design", "Streams & Lambdas", "JVM & Concurrency"],
+    icon: "Award"
+  },
+  {
+    id: "rag-cert-navigate-labs",
+    title: "RAG Certification",
+    issuer: "Navigate Labs",
+    date: "2026",
+    skillsVerified: ["Retrieval-Augmented Generation", "Embeddings & Chunking", "Vector Search", "LLM Grounding"],
     icon: "Award"
   },
   {
@@ -364,3 +404,17 @@ The Transformer architecture powers state-of-the-art AI by leveraging self-atten
     `
   }
 ];
+
+
+export const RESUME_PDF_PATH = "/Giridhar-Resume.pdf";
+export const RESUME_FILENAME = "Giridhar-Resume.pdf";
+
+/** Triggers a direct browser download of the hosted resume PDF. */
+export function downloadResume(): void {
+  const link = document.createElement("a");
+  link.href = RESUME_PDF_PATH;
+  link.download = RESUME_FILENAME;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
