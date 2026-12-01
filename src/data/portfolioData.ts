@@ -4,7 +4,7 @@ export interface Project {
   subtitle: string;
   description: string;
   fullDescription: string;
-  category: 'AI & RAG' | 'Java & Backend' | 'All';
+  category: 'AI & GenAI' | 'Java & Backend' | 'All';
   technologies: string[];
   features: string[];
   githubUrl: string;
@@ -85,7 +85,7 @@ export const PROJECTS: Project[] = [
     subtitle: "Enterprise Semantic Retrieval & AI Reasoning Pipeline",
     description: "Built a multimodal Retrieval-Augmented Generation system combining semantic retrieval with Large Language Models. Developed efficient embedding pipelines for similarity search and created a modular architecture for scalable retrieval and response generation.",
     fullDescription: "This state-of-the-art Multimodal RAG System bridges raw unstructured data (text, tabular, and document images) with LLMs. Utilizing advanced chunking techniques and vector similarity search via FAISS, it achieves high precision retrieval with minimal latency. Built with modular Python micro-services designed for clean integration into enterprise workflows.",
-    category: "AI & RAG",
+    category: "AI & GenAI",
     technologies: ["Python", "LLM", "Embeddings", "Vector Database", "RAG", "Semantic Search", "FAISS", "LangChain"],
     features: [
       "Multimodal document chunking and indexing for accurate context extraction",
@@ -116,7 +116,7 @@ export const PROJECTS: Project[] = [
     subtitle: "Interactive Voice & Speech AI Document Companion",
     description: "Developed a voice-enabled AI assistant capable of answering questions from PDF documents using Retrieval-Augmented Generation and FAISS.",
     fullDescription: "An intelligent speech-interactive document reader that enables users to query complex PDF reports, manuals, and papers using natural voice commands. Features real-time Speech-to-Text conversion, async document chunking, FAISS vector indexing, and Text-to-Speech audio feedback.",
-    category: "AI & RAG",
+    category: "AI & GenAI",
     technologies: ["Python", "Speech-to-Text", "Text-to-Speech", "PDF Processing", "FAISS", "RAG", "AsyncIO", "PyPDF2"],
     features: [
       "Hands-free Voice interaction via Speech-to-Text (STT) and Text-to-Speech (TTS)",
@@ -135,6 +135,25 @@ export const PROJECTS: Project[] = [
     answer = await llm_engine.aquery(text_query, context=context)
     audio_response = await tts_engine.synthesize(answer)
     return audio_response`
+  },
+  {
+    id: "pathfinder-learning-recommender",
+    title: "PathFinder – AI-Powered Personalized Learning Path Recommender",
+    subtitle: "DAG Skill Dependency Engine & Adaptive Career Roadmap Platform",
+    description: "Developed an AI-powered platform that helps learners identify career paths, analyze skill gaps, and generate personalized learning roadmaps based on their career goals and current skill levels.",
+    fullDescription: "PathFinder is an AI-powered personalized learning platform designed to help learners identify target career paths, analyze skill gaps, and generate tailored learning roadmaps aligned with their career goals and current skill levels. It implements a Directed Acyclic Graph (DAG) skill dependency engine to organize prerequisite-aware learning sequences, paired with adaptive assessments, progress tracking, career readiness scoring, and an integrated AI assistant for dynamically personalized recommendations.",
+    category: "AI & GenAI",
+    technologies: ["AI / LLM", "DAG", "Skill Gap Analysis", "Adaptive Assessments", "AI Assistant", "Career Readiness Scoring", "Progress Tracking"],
+    features: [
+      "Career path identification and skill gap analysis tailored to learner goals and current skill levels",
+      "Skill dependency engine using Directed Acyclic Graphs (DAGs) to sequence prerequisite-driven roadmaps",
+      "Adaptive assessments integrated with dynamic difficulty and mastery evaluation",
+      "Real-time progress tracking and quantitative career readiness scoring",
+      "AI assistant for dynamically personalizing learning recommendations"
+    ],
+    githubUrl: "https://github.com/Giridhar0702/PathFinder",
+    stars: 16,
+    featured: true
   },
   {
     id: "hospital-management-system",

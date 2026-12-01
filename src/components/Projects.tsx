@@ -20,7 +20,7 @@ export const Projects: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
-  const categories = ['All', 'AI & RAG', 'Java & Backend'];
+  const categories = ['All', 'AI & GenAI', 'Java & Backend'];
 
   const filteredProjects = PROJECTS.filter((proj) => {
     if (activeCategory === 'All') return true;
@@ -67,7 +67,7 @@ export const Projects: React.FC = () => {
                   : 'glass-panel text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700'
               }`}
             >
-              {cat === 'AI & RAG' && <Cpu className="w-3.5 h-3.5 text-blue-200 dark:text-cyan-300" />}
+              {cat === 'AI & GenAI' && <Cpu className="w-3.5 h-3.5 text-blue-200 dark:text-cyan-300" />}
               {cat === 'Java & Backend' && <Code2 className="w-3.5 h-3.5 text-indigo-200 dark:text-purple-300" />}
               {cat === 'All' && <Layers className="w-3.5 h-3.5 text-blue-200 dark:text-blue-300" />}
               {cat}

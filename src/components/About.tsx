@@ -14,7 +14,7 @@ import {
   CheckCircle,
   GraduationCap
 } from 'lucide-react';
-import { PERSONAL_INFO, SKILL_CATEGORIES, CERTIFICATIONS } from '@/data/portfolioData';
+import { PERSONAL_INFO, PROJECTS, SKILL_CATEGORIES, CERTIFICATIONS } from '@/data/portfolioData';
 
 const highlightIcons: Record<string, React.ReactNode> = {
   Coffee: <Coffee className="w-5 h-5 text-amber-600 dark:text-amber-400" />,
@@ -26,10 +26,11 @@ const highlightIcons: Record<string, React.ReactNode> = {
 
 const totalSkillsCount = SKILL_CATEGORIES.reduce((acc, cat) => acc + cat.skills.length, 0);
 const certsCount = CERTIFICATIONS.length;
+const projectsCount = PROJECTS.length;
 
 const counterStats = [
   { label: 'CGPA Score', value: '7.75', subtext: 'Bannari Amman Inst. of Tech' },
-  { label: 'Featured Projects', value: '3+', subtext: 'Multimodal RAG & Java Applications' },
+  { label: 'Featured Projects', value: `${projectsCount}+`, subtext: 'AI Systems, RAG & Java Applications' },
   { label: 'AI & CS Skills', value: `${totalSkillsCount}+`, subtext: 'Java, Python, FAISS, LLMs' },
   { label: 'Certifications', value: `${certsCount}`, subtext: 'Oracle, HackerRank & Navigate Labs' },
 ];
