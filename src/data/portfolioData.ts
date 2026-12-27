@@ -316,6 +316,28 @@ export const CERTIFICATIONS: Certification[] = [
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    id: "copilotkit-react-ai-agents",
+    title: "Integrating AI Agents into React Applications Using CopilotKit",
+    slug: "copilotkit-react-ai-agents",
+    excerpt: "Exploring how AI agents can make React applications smarter and more interactive using CopilotKit.",
+    date: "LinkedIn Article",
+    readTime: "4 min read",
+    category: "AI Agents",
+    tags: ["ReactJS", "CopilotKit", "AIAgents", "GenerativeAI"],
+    author: "Giridhar S K",
+    linkedinUrl: "https://www.linkedin.com/posts/giridhar-s-k-_reactjs-copilotkit-aiagents-ugcPost-7537398582677594112-ErXf/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEyQdXMB1ftYswNIJrF8wdOQRK7fGBhMO7E",
+    content: `
+### Integrating AI Agents into React Applications Using CopilotKit
+
+I've been exploring how AI agents can make React applications smarter and more interactive using CopilotKit.
+
+### Key Highlights:
+- **Interactive AI Assistance**: Embedding context-aware AI copilots directly inside React user interfaces.
+- **Agent-Driven Actions**: Enabling AI agents to interact with application state and trigger frontend workflows.
+- **Seamless React Integration**: Leveraging CopilotKit components and hooks to build responsive, agentic experiences.
+    `
+  },
+  {
     id: "langchain-generative-ai",
     title: "LangChain & Generative AI: Building Production-Ready LLM Pipelines",
     slug: "langchain-generative-ai",
