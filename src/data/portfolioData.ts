@@ -4,11 +4,13 @@ export interface Project {
   subtitle: string;
   description: string;
   fullDescription: string;
-  category: 'AI & GenAI' | 'Java & Backend' | 'All';
+  category: 'AI & GenAI' | 'Java & Backend' | 'Mobile App' | 'All';
   technologies: string[];
   features: string[];
   githubUrl: string;
   liveUrl?: string;
+  downloadUrl?: string;
+  downloadLabel?: string;
   stars: number;
   featured: boolean;
   architectureDiagram?: string;
@@ -199,6 +201,27 @@ export const PROJECTS: Project[] = [
         return false;
     }
 }`
+  },
+  {
+    id: "dailypulse-reminder-app",
+    title: "DailyPulse – Daily Reminder & Medicine Tracker App",
+    subtitle: "Mobile-First React, TypeScript & Capacitor Android App",
+    description: "Built a mobile-first daily reminder Android app for repeating interval habits, one-time daily tasks, and medicine schedules with native local notifications.",
+    fullDescription: "DailyPulse is a mobile-first daily reminder application built with React, TypeScript, Tailwind CSS, and Capacitor for Android. It supports customizable repeating interval reminders (like drinking water every hour), scheduled one-time daily tasks by day of the week, and structured tablet/medicine process notifications with dosage and food timing checklists. Powered by @capacitor/local-notifications and automated cloud APK builds via GitHub Actions.",
+    category: "Mobile App",
+    technologies: ["React", "TypeScript", "Tailwind CSS", "Capacitor", "Android", "Local Notifications", "GitHub Actions"],
+    features: [
+      "Repeating interval reminders with customizable minutes/hours and active time windows",
+      "Daily one-time tasks with selectable days of the week (e.g., morning walk, nutrition)",
+      "Tablet & medicine process notifications with dosage, food timing, and follow-up checklists",
+      "Native Android local notifications powered by @capacitor/local-notifications",
+      "Automated cloud Android APK builds via GitHub Actions workflow"
+    ],
+    githubUrl: "https://github.com/Giridhar0702/dailypulse-app",
+    downloadUrl: "/DailyPulse-debug.apk",
+    downloadLabel: "Download APK",
+    stars: 0,
+    featured: true
   }
 ];
 

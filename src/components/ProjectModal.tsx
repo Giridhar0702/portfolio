@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Github, ExternalLink, CheckCircle2, Code2, Cpu, Terminal, Sparkles } from 'lucide-react';
+import { X, Github, ExternalLink, CheckCircle2, Code2, Cpu, Terminal, Sparkles, Download } from 'lucide-react';
 import { Project } from '@/data/portfolioData';
 
 interface ProjectModalProps {
@@ -108,7 +108,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           </div>
 
           {/* Modal Footer Actions */}
-          <div className="p-6 bg-slate-50 dark:bg-slate-950/90 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-3">
+          <div className="p-6 bg-slate-50 dark:bg-slate-950/90 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-end gap-3">
             <a
               href={project.githubUrl}
               target="_blank"
@@ -117,6 +117,15 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             >
               <Github className="w-4 h-4" /> View GitHub Repository
             </a>
+            {project.downloadUrl && (
+              <a
+                href={project.downloadUrl}
+                download
+                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold text-xs shadow-md transition-all flex items-center gap-2"
+              >
+                <Download className="w-4 h-4" /> {project.downloadLabel || 'Download APK'}
+              </a>
+            )}
             {project.liveUrl && (
               <a
                 href={project.liveUrl}

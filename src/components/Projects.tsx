@@ -11,7 +11,9 @@ import {
   ArrowRight,
   Code2,
   Cpu,
-  Layers
+  Layers,
+  Smartphone,
+  Download
 } from 'lucide-react';
 import { PROJECTS, Project } from '@/data/portfolioData';
 import { ProjectModal } from './ProjectModal';
@@ -20,7 +22,7 @@ export const Projects: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
-  const categories = ['All', 'AI & GenAI', 'Java & Backend'];
+  const categories = ['All', 'AI & GenAI', 'Java & Backend', 'Mobile App'];
 
   const filteredProjects = PROJECTS.filter((proj) => {
     if (activeCategory === 'All') return true;
@@ -56,7 +58,7 @@ export const Projects: React.FC = () => {
         </div>
 
         {/* Category Filter Tabs */}
-        <div className="flex items-center justify-center gap-3 mb-14">
+        <div className="flex flex-wrap items-center justify-center gap-3 mb-14">
           {categories.map((cat) => (
             <button
               key={cat}
@@ -69,6 +71,7 @@ export const Projects: React.FC = () => {
             >
               {cat === 'AI & GenAI' && <Cpu className="w-3.5 h-3.5 text-blue-200 dark:text-cyan-300" />}
               {cat === 'Java & Backend' && <Code2 className="w-3.5 h-3.5 text-indigo-200 dark:text-purple-300" />}
+              {cat === 'Mobile App' && <Smartphone className="w-3.5 h-3.5 text-emerald-200 dark:text-emerald-300" />}
               {cat === 'All' && <Layers className="w-3.5 h-3.5 text-blue-200 dark:text-blue-300" />}
               {cat}
             </button>
@@ -150,7 +153,7 @@ export const Projects: React.FC = () => {
                     </div>
 
                     {/* Actions Row */}
-                    <div className="flex items-center gap-2 pt-4 border-t border-slate-200 dark:border-slate-800/80">
+                    <div className="flex flex-wrap items-center gap-2 pt-4 border-t border-slate-200 dark:border-slate-800/80">
                       <a
                         href={project.githubUrl}
                         target="_blank"
@@ -167,6 +170,17 @@ export const Projects: React.FC = () => {
                         <span>Details</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </button>
+
+                      {project.downloadUrl && (
+                        <a
+                          href={project.downloadUrl}
+                          download
+                          className="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold text-xs shadow-sm transition-all flex items-center justify-center gap-1.5"
+                        >
+                          <Download className="w-3.5 h-3.5" />
+                          <span>{project.downloadLabel || 'Download APK'}</span>
+                        </a>
+                      )}
                     </div>
                   </div>
 
